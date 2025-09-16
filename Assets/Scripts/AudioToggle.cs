@@ -3,7 +3,6 @@ using UnityEngine.Audio;
 
 public class AudioToggle : MonoBehaviour
 {
-    [SerializeField] AudioMixer _mixer;
     [SerializeField] AudioMixerGroup _group;
 
     private bool _isOn;
@@ -19,9 +18,9 @@ public class AudioToggle : MonoBehaviour
     public void Toggle()
     {
         _volume = _previosVolume;
-        _mixer.GetFloat(_group.name, out _previosVolume);
+        _group.audioMixer.GetFloat(_group.name, out _previosVolume);
 
-        _mixer.SetFloat(_group.name, _isOn ? _volume : AudioMixerData.MinVolume);
+        _group.audioMixer.SetFloat(_group.name, _isOn ? _volume : AudioMixerData.MinVolume);
         _isOn = !(_isOn);
     }
 }
